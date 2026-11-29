@@ -41,6 +41,18 @@
     "Black pepper, to taste",
     "60 mL (4 tbsp) fresh parsley, chopped (optional)"
   ],
+  "nutrition": {
+    "@type": "NutritionInformation",
+    "servingSize": "1/12 of the recipe",
+    "calories": "397 calories",
+    "proteinContent": "39 g",
+    "carbohydrateContent": "34 g",
+    "fatContent": "12 g",
+    "saturatedFatContent": "5 g",
+    "fiberContent": "4 g",
+    "sugarContent": "4 g",
+    "sodiumContent": "895 mg"
+  },
   "recipeInstructions": [
     { "@type": "HowToStep", "name": "Prep", "text": "Heat the oven to 150°C (300°F). Toss the beef with the flour, 5 mL (1 tsp) salt and some pepper until coated." },
     { "@type": "HowToStep", "name": "Render the bacon", "text": "In a very large oven-safe pot (7 L / 7 qt or bigger, or split between two pots) over medium heat, cook the chopped bacon until crisp, about 6 minutes. Lift it out with a slotted spoon and set aside, leaving the fat in the pot." },
@@ -63,6 +75,10 @@
   li { margin-bottom: .4rem; }
   ol li strong { display: block; }
   a { color: inherit; }
+  table.nutrition { border-collapse: collapse; width: 100%; max-width: 20rem; }
+  table.nutrition th, table.nutrition td { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid #8884; font-weight: normal; }
+  table.nutrition td { text-align: right; }
+  .small { font-size: .8rem; opacity: .75; }
   img.hero { width: 100%; height: auto; border-radius: .5rem; margin: .5rem 0 1rem; }
 </style>
 </head>
@@ -121,5 +137,19 @@
   <li><strong>Leftovers:</strong> Keeps 4 days in the fridge and freezes up to 3 months. It thickens as it sits, so thin with water when reheating.</li>
   <li><strong>No stock needed:</strong> The browned beef, bacon, beer, Worcestershire and soy build the broth.</li>
 </ul>
+
+<h2>Nutrition (per serving, estimated)</h2>
+<table class="nutrition">
+  <tr><th>Serving</th><td>1/12 of the recipe</td></tr>
+  <tr><th>Calories</th><td>397 kcal</td></tr>
+  <tr><th>Protein</th><td>39 g</td></tr>
+  <tr><th>Carbohydrate</th><td>34 g</td></tr>
+  <tr><th>&nbsp;&nbsp;Fibre</th><td>4 g</td></tr>
+  <tr><th>&nbsp;&nbsp;Sugars</th><td>4 g</td></tr>
+  <tr><th>Fat</th><td>12 g</td></tr>
+  <tr><th>&nbsp;&nbsp;Saturated</th><td>5 g</td></tr>
+  <tr><th>Sodium</th><td>895 mg</td></tr>
+</table>
+<p class="small">Estimated from the TempoLife food database (tempolife.app, CC-BY-4.0), which uses USDA FoodData Central SR Legacy values. Assumes raw weights, no added oil, about 90% of the beer's alcohol cooking off, and all the salt listed. Dijon is estimated with prepared mustard, so real values will vary with your brands and cuts.</p>
 </body>
 </html>
