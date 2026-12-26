@@ -33,7 +33,6 @@ items = [
     ("Garlic, 7 cloves", food("Garlic, raw"), 21),
     ("Green bell peppers, 3 medium", food("Peppers, sweet, green, raw"), 400),
     ("Worcestershire with pork, 1 tbsp (all counted)", food("Sauce, worcestershire"), 17),
-    ("Cilantro", food("Coriander (cilantro) leaves, raw"), 14),
     ("Tomatoes, 3 small", food("Tomatoes, red, ripe, raw"), 273),
     ("Sour cream, 375 mL", food("Cream, sour, cultured"), 345),
     ("Refried beans, 240 mL", food("Refried beans, canned, traditional, reduced sodium"), 245),
