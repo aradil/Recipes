@@ -31,7 +31,7 @@ items = [
     ("Vegetable oil, 75 mL", food("Oil, canola"), 68),
     ("Onions: filling, sauce, guac", food("Onions, raw"), 350),
     ("Garlic, 7 cloves", food("Garlic, raw"), 21),
-    ("Green chiles, canned", food("Peppers, chili, green, canned"), 400),
+    ("Green bell peppers, 3 medium", food("Peppers, sweet, green, raw"), 400),
     ("Worcestershire with pork, 1 tbsp (all counted)", food("Sauce, worcestershire"), 17),
     ("Cilantro", food("Coriander (cilantro) leaves, raw"), 14),
     ("Tomatoes, 3 small", food("Tomatoes, red, ripe, raw"), 273),
