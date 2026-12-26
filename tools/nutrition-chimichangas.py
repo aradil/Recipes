@@ -21,7 +21,7 @@ def food(name, kcal=None):
     return hits[0]
 
 # (label, db entry, grams eaten across all 8). Cooker liquid, onion and garlic
-# are drained off; rice, jalapeno and leftover beans are not counted.
+# are drained off (orange juice too); rice, jalapeno and leftover beans are not counted.
 items = [
     ("Pork shoulder, cooked, drained", food("Pork, fresh, shoulder, (Boston butt), blade (steaks)", 267.0), PORK_USED),
     ("Chili powder", food("Spices, chili powder"), 8.5),
@@ -32,18 +32,18 @@ items = [
     ("Onions: filling, sauce, guac", food("Onions, raw"), 350),
     ("Garlic, 7 cloves", food("Garlic, raw"), 21),
     ("Green chiles, canned", food("Peppers, chili, green, canned"), 400),
-    ("Chicken broth in sauce, 500 mL", food("Soup, chicken broth, ready-to-serve"), 500),
+    ("Worcestershire with pork, 1 tbsp (all counted)", food("Sauce, worcestershire"), 17),
     ("Cilantro", food("Coriander (cilantro) leaves, raw"), 14),
     ("Tomatoes, 3 small", food("Tomatoes, red, ripe, raw"), 273),
     ("Sour cream, 375 mL", food("Cream, sour, cultured"), 345),
-    ("Refried beans, 240 mL", food("Refried beans, canned, traditional style"), 245),
+    ("Refried beans, 240 mL", food("Refried beans, canned, traditional, reduced sodium"), 245),
     ("Monterey Jack, 625 mL", food("Cheese, monterey"), 283),
     ("Avocados, 4 x 136 g", food("Avocados, raw"), 544),
-    ("Lime juice", food("Lime juice, raw"), 30),
+    ("Lime juice", food("Lime juice, raw"), 45),
     ("Lettuce, 1 small head", food("Lettuce, iceberg, raw"), 300),
     ("Sugar", food("Sugars, granulated"), 1),
 ]
-table_salt = 12.7 + 10 * PORK_SHARE   # g NaCl: 2 tsp fine + pinches, and pork rub
+table_salt = 4.5 + 0.7 + 5 * PORK_SHARE   # g NaCl: 3/4 tsp fine in tortillas, pinches in sauce, 1 tsp kosher in pork rub
 
 keys = dict(kcal="kcal_per_100g", protein="protein_g", carbs="carbs_g", fat="fat_g",
             sat="saturated_fat_g", fibre="fiber_g", sugar="sugar_g")
@@ -53,8 +53,9 @@ for label, f, g in items:
     for k, col in keys.items():
         tot[k] += (f[col] or 0) * g / 100
     sodium += f["salt_g"] * g / 100 / 2.5 * 1000   # DB salt_g = sodium x 2.5
-    print(f"{label:34s} {g:6.1f} g {f['kcal_per_100g'] * g / 100:6.0f} kcal")
+    print(f"{label:46s} {g:6.1f} g {f['kcal_per_100g'] * g / 100:6.0f} kcal {f['salt_g'] * g / 2.5 * 10 / SERVINGS:5.0f} mg Na each")
 print(f"\nPer chimichanga (1/{SERVINGS}):")
 for k, v in tot.items():
     print(f"  {k:8s} {v / SERVINGS:7.1f}")
+print(f"  (added salt {table_salt * NA_FRACTION_OF_SALT * 1000 / SERVINGS:.0f} mg Na each)")
 print(f"  sodium   {sodium / SERVINGS:7.0f} mg")
