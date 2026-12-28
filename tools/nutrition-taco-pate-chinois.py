@@ -1,6 +1,6 @@
-"""Estimate per-serving nutrition for the Taco Shepherd's Pie.
+"""Estimate per-serving nutrition for the Taco Pâté Chinois.
 
-Usage: python3 -I tools/nutrition-taco-shepherds-pie.py path/to/tempolife-foods.json
+Usage: python3 -I tools/nutrition-taco-pate-chinois.py path/to/tempolife-foods.json
 
 Data: TempoLife food database (tempolife.app, CC-BY-4.0), npm/PyPI package
 "tempo-food-db". Only rows with source == "usda_sr_legacy" are used (per 100 g).
