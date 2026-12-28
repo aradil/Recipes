@@ -123,12 +123,21 @@
   table.nutrition td { text-align: right; }
   .small { font-size: .8rem; opacity: .75; }
   img.hero { width: 100%; height: auto; border-radius: .5rem; margin: .5rem 0 1rem; }
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .5rem 0; }
+  .versus figure { margin: 0; }
+  .versus img { width: 100%; height: auto; border-radius: .5rem; display: block; }
+  .versus figcaption { font-size: .8rem; margin-top: .3rem; }
+  .versus figcaption b { display: block; }
 </style>
 </head>
 <body>
 <p><a href="index.html">&larr; All recipes</a></p>
 <h1>Taco Pâté Chinois</h1>
-<img class="hero" src="images/taco-pate-chinois.jpg" alt="A serving of taco pâté chinois on a white plate: taco meat and corn under mashed potatoes and melted cheddar, topped with sour cream and salsa" width="1200" height="800">
+<div class="versus">
+  <figure><img src="images/taco-pate-chinois-ai.jpg" alt="AI-generated picture of a tidy square of taco shepherd's pie with neat layers and green beans" width="1200" height="800"><figcaption><b>Expectation</b>AI-generated, not real food</figcaption></figure>
+  <figure><img src="images/taco-pate-chinois.jpg" alt="A serving of taco pâté chinois on a white plate: taco meat and corn under mashed potatoes and melted cheddar, topped with sour cream and salsa" width="1200" height="800"><figcaption><b>Reality</b>Our kitchen, our plate</figcaption></figure>
+</div>
+<p class="small">Why the difference? This is supper for a family, plated in a rush at the end of the day. There's no time to stage it, we don't have the AI's kitchen, and our camera is scratched up. It still tasted great. The green beans were the AI's idea.</p>
 <p>Taco shepherd's pie, Quebec style. Pâté chinois is Quebec's shepherd's pie with a layer of corn, and this one gets taco-spiced pork in a smooth sauce with the beans, tomatoes and onion blended in, topped with corn, cream cheese mashed potatoes and browned old cheddar.</p>
 
 <div class="meta">
