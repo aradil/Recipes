@@ -4,6 +4,7 @@ Usage: python3 -I tools/nutrition-berry-banana-protein-oatmeal.py path/to/tempol
 
 Data: TempoLife food database (tempolife.app, CC-BY-4.0), npm/PyPI package
 "tempo-food-db". Only rows with source == "usda_sr_legacy" are used (per 100 g).
+The oats and protein powder use the product labels instead, as listed by retailers.
 """
 import json, sys
 
@@ -14,14 +15,26 @@ def food(name, kcal):
     assert hits, name
     return hits[0]
 
-# (label, db entry, grams in one bowl)
+def label(per, kcal, protein, carbs, fat, sat, fibre, sugar, sodium_mg):
+    """Turn a product label (per `per` grams) into the same per-100 g format."""
+    k = 100 / per
+    return dict(kcal_per_100g=kcal * k, protein_g=protein * k, carbs_g=carbs * k, fat_g=fat * k,
+                saturated_fat_g=sat * k, fiber_g=fibre * k, sugar_g=sugar * k,
+                salt_g=sodium_mg * k * 2.5 / 1000)
+
+# Quaker Quick Oats (Canada), per 40 g
+OATS = label(40, 150, 5, 27, 3, 0.5, 4, 1, 0)
+# Schinoussa Probiotic New Zealand Whey Isolate, French vanilla, per 30 g scoop
+WHEY = label(30, 110, 25, 1, 0.3, 0.2, 0, 0, 35)
+
+# (label, entry, grams in one bowl)
 bowl = [
-    ("Quick oats, dry, 250 mL", food("Cereals, oats, regular and quick, not fortified, dry", 379.0), 80),
+    ("Quick oats, dry, 250 mL", OATS, 80),
     ("Banana, 1 medium, peeled", food("Bananas, raw", 89.0), 118),
     ("Blueberries, frozen, 125 mL", food("Blueberries, frozen, unsweetened", 51.0), 75),
     ("Strawberries, frozen, 125 mL", food("Strawberries, frozen, unsweetened", 35.0), 75),
 ]
-powder = [("Whey protein powder, 1 scoop", food("Beverages, Protein powder whey based", 352.0), 30)]
+powder = [("Whey protein powder, 1 scoop", WHEY, 30)]
 cream = [("Coffee cream (18%), 30 mL", food("Cream, fluid, light (coffee cream or table cream)", 195.0), 30)]
 
 keys = dict(kcal="kcal_per_100g", protein="protein_g", carbs="carbs_g", fat="fat_g",
